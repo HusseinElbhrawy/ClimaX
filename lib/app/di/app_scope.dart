@@ -35,7 +35,7 @@ class AppScopeContainer extends ScopeContainer {
   late final dotEnvDep = rawAsyncDep(
     () => DotEnv(),
     init: (dotEnv) async {
-      dotEnv = dotEnv;
+      this.dotEnv = dotEnv;
       await this.dotEnv.load();
       return await dotEnv.load();
 

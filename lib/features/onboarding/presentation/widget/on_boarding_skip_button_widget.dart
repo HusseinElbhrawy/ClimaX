@@ -1,5 +1,4 @@
-import 'package:climax/app/injector.dart';
-import 'package:climax/features/onboarding/logic/on_barding_service.dart';
+import 'package:climax/main.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingSkipButtonWidget extends StatefulWidget {
@@ -8,17 +7,15 @@ class OnBoardingSkipButtonWidget extends StatefulWidget {
   });
 
   @override
-  State<OnBoardingSkipButtonWidget> createState() =>
-      _OnBoardingSkipButtonWidgetState();
+  State<OnBoardingSkipButtonWidget> createState() => _OnBoardingSkipButtonWidgetState();
 }
 
-class _OnBoardingSkipButtonWidgetState
-    extends State<OnBoardingSkipButtonWidget> {
+class _OnBoardingSkipButtonWidgetState extends State<OnBoardingSkipButtonWidget> {
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: () async =>
-          await serviceLocator<OnBardingService>().navigateToHome(context),
+      // onPressed: () async => await serviceLocator<OnBardingService>().navigateToHome(context),
+      onPressed: () async => await appHolder.scope!.onBardingServiceDep.get.navigateToHome(context),
       child: const Text('Skip'),
     );
   }

@@ -1,4 +1,4 @@
-import 'package:climax/app/di/app_holder.dart';
+import 'package:climax/main.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -8,8 +8,6 @@ import 'status_code.dart';
 
 class DioConsumer extends ApiConsumer {
   final Dio dio;
-
-  final appHolder = AppScopeHolder();
 
   DioConsumer({required this.dio}) {
     // dio.interceptors.add(serviceLocator<AppInterceptor>());

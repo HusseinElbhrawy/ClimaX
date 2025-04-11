@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 
 import 'app/app.dart';
 
+var appHolder = AppScopeHolder();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // await initDI();
-  var appHolder = AppScopeHolder();
 
   await appHolder.create();
   await ThemeManager.loadTheme();

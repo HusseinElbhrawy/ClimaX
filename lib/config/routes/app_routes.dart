@@ -1,11 +1,10 @@
-import 'package:climax/app/di/app_holder.dart';
 import 'package:climax/core/utils/app_strings.dart';
-import 'package:climax/features/home/logic/home/home_cubit.dart';
 import 'package:climax/features/home/presentation/screens/home/home_screen.dart';
 import 'package:climax/features/home/presentation/screens/weather_details/weather_details_screen.dart';
 import 'package:climax/features/onboarding/presentation/screens/on_boarding_screen.dart';
 import 'package:climax/features/search/presentation/screens/search/search_screen.dart';
 import 'package:climax/features/splash/presentation/screens/splash_screen.dart';
+import 'package:climax/main.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,8 +19,6 @@ class Routes {
 }
 
 class AppRoutes {
-  static AppScopeHolder appHolder = AppScopeHolder();
-
   static Route? onGenerateRoute(RouteSettings routeSettings) {
     switch (routeSettings.name) {
       case Routes.splashRoute:
@@ -40,7 +37,8 @@ class AppRoutes {
             // create: (context) =>
             //     serviceLocator<HomeCubit>()..fetchWeatherData(),
             create: (context) {
-              return HomeCubit(appHolder.scope!.homeRepositoryDep.get);
+              // return HomeCubit(appHolder.scope!.homeRepositoryDep.get);
+              return appHolder.scope!.homeCubitDep.get..fetchWeatherData();
             },
             child: const HomeScreen(),
           ),
@@ -50,6 +48,7 @@ class AppRoutes {
         return CupertinoPageRoute(
           builder: (_) => BlocProvider.value(
             // value: serviceLocator<HomeCubit>(),
+            // value: HomeCubit(appHolder.scope!.homeRepositoryDep.get),
             value: appHolder.scope!.homeCubitDep.get,
             child: const WeatherDetailsScreen(),
           ),
@@ -66,6 +65,7 @@ class AppRoutes {
                 ),
                 BlocProvider(
                   // create: (context) => serviceLocator<SearchCubit>(),
+                  // create: (context) => SearchCubit(appHolder.scope!.searchRepositoryDep.get),
                   create: (context) => appHolder.scope!.searchCubitDep.get,
                 )
               ],

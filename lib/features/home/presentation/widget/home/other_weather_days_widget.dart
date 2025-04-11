@@ -46,32 +46,22 @@ class _OtherWeatherDaysWidgetState extends State<OtherWeatherDaysWidget> {
 
   Color _getBgColor(int index) {
     if (currentSelectedItemIndex == index) {
-      return !widget.isComeFromHomeScree
-          ? AppColors.primaryColor
-          : AppColors.white;
+      return !widget.isComeFromHomeScree ? AppColors.primaryColor : AppColors.white;
     }
-    return !widget.isComeFromHomeScree
-        ? AppColors.white
-        : AppColors.heavyCloudy;
+    return !widget.isComeFromHomeScree ? AppColors.white : AppColors.heavyCloudy;
   }
 
   Color _getTextColor(int index) {
     if (currentSelectedItemIndex == index) {
-      return !widget.isComeFromHomeScree
-          ? AppColors.white
-          : AppColors.primaryColor;
+      return !widget.isComeFromHomeScree ? AppColors.white : AppColors.primaryColor;
     }
-    return !widget.isComeFromHomeScree
-        ? AppColors.primaryColor
-        : AppColors.white;
+    return !widget.isComeFromHomeScree ? AppColors.primaryColor : AppColors.white;
   }
 
   List<String> getNextDays() {
     return List.generate(
       6,
-      (index) => DateFormat('EEE')
-          .format(DateTime.now().add(Duration(days: index)))
-          .toString(),
+      (index) => DateFormat('EEE').format(DateTime.now().add(Duration(days: index))).toString(),
     );
   }
 
@@ -92,13 +82,11 @@ class _OtherWeatherDaysWidgetState extends State<OtherWeatherDaysWidget> {
                 textColor: _getTextColor(index),
                 dayName: getNextDays()[index],
                 temp: index == 0
-                    ? currentHomeState.currentWeather!.main.temp
-                        .toStringAsFixed(1)
-                    : currentHomeState.nextFiveDaysWeather![index]!.main.temp
-                        .toStringAsFixed(1),
+                    ? currentHomeState.currentWeather!.main.temp.toStringAsFixed(1)
+                    : currentHomeState.nextFiveDaysWeather[index]!.main.temp.toStringAsFixed(1),
                 image: index == 0
                     ? "${EndPoint.baseImageURL}/${currentHomeState.currentWeather!.weather.first.icon.trim()}@4x.png"
-                    : "${EndPoint.baseImageURL}/${currentHomeState.nextFiveDaysWeather![index]!.weather.first.icon.trim()}@4x.png",
+                    : "${EndPoint.baseImageURL}/${currentHomeState.nextFiveDaysWeather[index]!.weather.first.icon.trim()}@4x.png",
               ),
             );
           },
