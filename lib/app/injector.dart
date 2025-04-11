@@ -99,8 +99,7 @@ Future<void> _setUpCoreUtils() async {
   // );
 
   if (!serviceLocator.isRegistered<ApiConsumer>()) {
-    serviceLocator.registerLazySingleton<ApiConsumer>(
-        () => DioConsumer(dio: serviceLocator()));
+    serviceLocator.registerLazySingleton<ApiConsumer>(() => DioConsumer(dio: serviceLocator()));
   }
 }
 
@@ -146,8 +145,7 @@ Future<void> _setUpExternal() async {
   }
 
   if (!serviceLocator.isRegistered<ApiConsumer>()) {
-    serviceLocator
-        .registerLazySingleton(() => DioConsumer(dio: serviceLocator()));
+    serviceLocator.registerLazySingleton(() => DioConsumer(dio: serviceLocator()));
   }
 
   // serviceLocator.registerLazySingleton(() => InternetConnectionChecker());

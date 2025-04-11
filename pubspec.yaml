@@ -53,6 +53,8 @@ dependencies:
   intl: ^0.20.2
   liquid_pull_to_refresh: ^3.0.1
   cached_network_image: ^3.4.1
+  yx_scope: ^1.0.2
+  yx_scope_flutter: ^1.0.2
 
 dev_dependencies:
   flutter_test:
