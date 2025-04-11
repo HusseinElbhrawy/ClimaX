@@ -30,9 +30,13 @@ class AppScopeContainer extends ScopeContainer {
     dispose: (prefs) async {}, // SharedPreferences does not require explicit disposal
   );
 
+  late DotEnv dotEnv;
+
   late final dotEnvDep = rawAsyncDep(
     () => DotEnv(),
     init: (dotEnv) async {
+      dotEnv = dotEnv;
+      await this.dotEnv.load();
       return await dotEnv.load();
 
       // return dotEnv;
