@@ -11,9 +11,9 @@ class DioConsumer extends ApiConsumer {
 
   DioConsumer({required this.dio}) {
     // dio.interceptors.add(serviceLocator<AppInterceptor>());
-    dio.interceptors.add(appHolder.scope!.appInterceptorDep.get);
+    dio.interceptors.add(appHolder.scope!.networkModule.appInterceptorDep.get);
 
-    if (kDebugMode) dio.interceptors.add(appHolder.scope!.logInterceptorDep.get);
+    if (kDebugMode) dio.interceptors.add(appHolder.scope!.networkModule.logInterceptorDep.get);
   }
 
   @override

@@ -27,7 +27,7 @@ class _SplashScreenState extends State<SplashScreen> {
       const Duration(seconds: 2),
       () {
         // final isSkipped = serviceLocator<OnBardingService>().isOnBoardingSeen();
-        final isSkipped = appHolder.scope!.onBardingServiceDep.get.isOnBoardingSeen();
+        final isSkipped = appHolder.scope!.onBardingService.isOnBoardingSeen();
         if (isSkipped) {
           context.navigateToWithReplacementAndClearStack(
             Routes.homeRoute,

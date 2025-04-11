@@ -39,7 +39,7 @@ class AppRoutes {
             //     serviceLocator<HomeCubit>()..fetchWeatherData(),
             create: (context) {
               // return HomeCubit(appHolder.scope!.homeRepositoryDep.get);
-              return appHolder.scope!.homeCubitDep.get..fetchWeatherData();
+              return appHolder.scope!.homeCubit..fetchWeatherData();
             },
             child: const HomeScreen(),
           ),
@@ -50,7 +50,7 @@ class AppRoutes {
           builder: (_) => BlocProvider.value(
             // value: serviceLocator<HomeCubit>(),
             // value: HomeCubit(appHolder.scope!.homeRepositoryDep.get),
-            value: appHolder.scope!.homeCubitDep.get,
+            value: appHolder.scope!.homeCubit,
             child: const WeatherDetailsScreen(),
           ),
           settings: routeSettings,
@@ -62,11 +62,11 @@ class AppRoutes {
               providers: [
                 BlocProvider.value(
                   // value: serviceLocator<HomeCubit>(),
-                  value: appHolder.scope!.homeCubitDep.get,
+                  value: appHolder.scope!.homeCubit,
                 ),
                 BlocProvider(
                   // create: (context) => serviceLocator<SearchCubit>(),
-                  create: (context) => SearchCubit(appHolder.scope!.searchRepositoryDep.get),
+                  create: (context) => SearchCubit(appHolder.scope!.repositoriesModule.searchRepositoryDep.get),
                   // create: (context) => appHolder.scope!.searchCubitDep.get,
                 )
               ],

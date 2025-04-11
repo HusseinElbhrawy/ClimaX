@@ -56,7 +56,7 @@ class AppConstant {
           buttonText: 'Get Started',
           onPress: () async {
             // await serviceLocator<OnBardingService>().navigateToHome(context);
-            await appHolder.scope!.onBardingServiceDep.get.navigateToHome(context);
+            await appHolder.scope!.onBardingService.navigateToHome(context);
           },
         ),
       ];

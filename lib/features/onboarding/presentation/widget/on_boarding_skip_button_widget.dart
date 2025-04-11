@@ -15,7 +15,7 @@ class _OnBoardingSkipButtonWidgetState extends State<OnBoardingSkipButtonWidget>
   Widget build(BuildContext context) {
     return TextButton(
       // onPressed: () async => await serviceLocator<OnBardingService>().navigateToHome(context),
-      onPressed: () async => await appHolder.scope!.onBardingServiceDep.get.navigateToHome(context),
+      onPressed: () async => await appHolder.scope!.onBardingService.navigateToHome(context),
       child: const Text('Skip'),
     );
   }
