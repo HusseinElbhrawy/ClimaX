@@ -2,6 +2,7 @@ import 'package:climax/core/utils/app_strings.dart';
 import 'package:climax/features/home/presentation/screens/home/home_screen.dart';
 import 'package:climax/features/home/presentation/screens/weather_details/weather_details_screen.dart';
 import 'package:climax/features/onboarding/presentation/screens/on_boarding_screen.dart';
+import 'package:climax/features/search/logic/search_cubit.dart';
 import 'package:climax/features/search/presentation/screens/search/search_screen.dart';
 import 'package:climax/features/splash/presentation/screens/splash_screen.dart';
 import 'package:climax/main.dart';
@@ -65,8 +66,8 @@ class AppRoutes {
                 ),
                 BlocProvider(
                   // create: (context) => serviceLocator<SearchCubit>(),
-                  // create: (context) => SearchCubit(appHolder.scope!.searchRepositoryDep.get),
-                  create: (context) => appHolder.scope!.searchCubitDep.get,
+                  create: (context) => SearchCubit(appHolder.scope!.searchRepositoryDep.get),
+                  // create: (context) => appHolder.scope!.searchCubitDep.get,
                 )
               ],
               child: const SearchScreen(),
