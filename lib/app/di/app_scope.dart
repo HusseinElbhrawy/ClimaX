@@ -79,8 +79,3 @@ class AppScopeContainer extends ScopeContainer {
         {sharedPreferencesDep, dotEnvDep}, // تحميلهم مع بعض لأنهم مستقلين
       ];
 }
-
-class AppScopeHolder extends ScopeHolder<AppScopeContainer> {
-  @override
-  AppScopeContainer createContainer() => AppScopeContainer();
-}

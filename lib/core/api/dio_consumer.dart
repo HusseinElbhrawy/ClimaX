@@ -1,19 +1,21 @@
+import 'package:climax/app/di/app_holder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../app/injector.dart';
 import '../error/exceptions.dart';
 import 'api_consumer.dart';
-import 'app_interceptor.dart';
 import 'status_code.dart';
 
 class DioConsumer extends ApiConsumer {
   final Dio dio;
 
-  DioConsumer({required this.dio}) {
-    dio.interceptors.add(serviceLocator<AppInterceptor>());
+  final appHolder = AppScopeHolder();
 
-    if (kDebugMode) dio.interceptors.add(serviceLocator<LogInterceptor>());
+  DioConsumer({required this.dio}) {
+    // dio.interceptors.add(serviceLocator<AppInterceptor>());
+    dio.interceptors.add(appHolder.scope!.appInterceptorDep.get);
+
+    if (kDebugMode) dio.interceptors.add(appHolder.scope!.logInterceptorDep.get);
   }
 
   @override
@@ -33,8 +35,7 @@ class DioConsumer extends ApiConsumer {
   }
 
   @override
-  Future<Response> post(String endPoint,
-      {Map<String, dynamic>? query, Object? body}) async {
+  Future<Response> post(String endPoint, {Map<String, dynamic>? query, Object? body}) async {
     try {
       final response = await dio.post(
         endPoint,
@@ -67,8 +68,7 @@ class DioConsumer extends ApiConsumer {
   }
 
   @override
-  Future<Response> delete(String endPoint,
-      {Map<String, dynamic>? query, Map<String, dynamic>? body}) async {
+  Future<Response> delete(String endPoint, {Map<String, dynamic>? query, Map<String, dynamic>? body}) async {
     try {
       final response = await dio.delete(
         endPoint,
@@ -83,8 +83,7 @@ class DioConsumer extends ApiConsumer {
   }
 
   @override
-  Future<Response> patch(String endPoint,
-      {Map<String, dynamic>? query, Map<String, dynamic>? body}) async {
+  Future<Response> patch(String endPoint, {Map<String, dynamic>? query, Map<String, dynamic>? body}) async {
     try {
       final response = await dio.patch(
         endPoint,

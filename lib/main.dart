@@ -1,4 +1,4 @@
-import 'package:climax/app/di/app_scope.dart';
+import 'package:climax/app/di/app_holder.dart';
 import 'package:climax/config/theme/theme_provider.dart';
 import 'package:flutter/material.dart';
 

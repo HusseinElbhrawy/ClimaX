@@ -1,4 +1,4 @@
-import 'package:climax/app/di/app_scope.dart';
+import 'package:climax/app/di/app_holder.dart';
 import 'package:climax/core/utils/app_strings.dart';
 import 'package:climax/features/home/logic/home/home_cubit.dart';
 import 'package:climax/features/home/presentation/screens/home/home_screen.dart';
