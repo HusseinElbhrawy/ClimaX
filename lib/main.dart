@@ -8,6 +8,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // await initDI();
   var appHolder = AppScopeHolder();
+
   await appHolder.create();
   await ThemeManager.loadTheme();
 

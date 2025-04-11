@@ -1,10 +1,9 @@
-import 'package:climax/app/injector.dart';
+import 'package:climax/app/di/app_scope.dart';
 import 'package:climax/core/utils/app_strings.dart';
 import 'package:climax/features/home/logic/home/home_cubit.dart';
 import 'package:climax/features/home/presentation/screens/home/home_screen.dart';
 import 'package:climax/features/home/presentation/screens/weather_details/weather_details_screen.dart';
 import 'package:climax/features/onboarding/presentation/screens/on_boarding_screen.dart';
-import 'package:climax/features/search/logic/search_cubit.dart';
 import 'package:climax/features/search/presentation/screens/search/search_screen.dart';
 import 'package:climax/features/splash/presentation/screens/splash_screen.dart';
 import 'package:flutter/cupertino.dart';
@@ -21,6 +20,8 @@ class Routes {
 }
 
 class AppRoutes {
+  static AppScopeHolder appHolder = AppScopeHolder();
+
   static Route? onGenerateRoute(RouteSettings routeSettings) {
     switch (routeSettings.name) {
       case Routes.splashRoute:
@@ -36,8 +37,11 @@ class AppRoutes {
       case Routes.homeRoute:
         return CupertinoPageRoute(
           builder: (_) => BlocProvider(
-            create: (context) =>
-                serviceLocator<HomeCubit>()..fetchWeatherData(),
+            // create: (context) =>
+            //     serviceLocator<HomeCubit>()..fetchWeatherData(),
+            create: (context) {
+              return HomeCubit(appHolder.scope!.homeRepositoryDep.get);
+            },
             child: const HomeScreen(),
           ),
           settings: routeSettings,
@@ -45,7 +49,8 @@ class AppRoutes {
       case Routes.weatherDetailsRoute:
         return CupertinoPageRoute(
           builder: (_) => BlocProvider.value(
-            value: serviceLocator<HomeCubit>(),
+            // value: serviceLocator<HomeCubit>(),
+            value: appHolder.scope!.homeCubitDep.get,
             child: const WeatherDetailsScreen(),
           ),
           settings: routeSettings,
@@ -56,10 +61,12 @@ class AppRoutes {
             return MultiBlocProvider(
               providers: [
                 BlocProvider.value(
-                  value: serviceLocator<HomeCubit>(),
+                  // value: serviceLocator<HomeCubit>(),
+                  value: appHolder.scope!.homeCubitDep.get,
                 ),
                 BlocProvider(
-                  create: (context) => serviceLocator<SearchCubit>(),
+                  // create: (context) => serviceLocator<SearchCubit>(),
+                  create: (context) => appHolder.scope!.searchCubitDep.get,
                 )
               ],
               child: const SearchScreen(),
