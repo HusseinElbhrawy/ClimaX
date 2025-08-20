@@ -3,8 +3,10 @@
 import 'package:climax/config/routes/app_routes.dart';
 import 'package:climax/core/utils/media_query_values.dart';
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+@injectable
 class OnBardingService {
   final SharedPreferences _sharedPreferences;
 

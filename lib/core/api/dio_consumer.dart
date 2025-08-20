@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 
 import '../../app/injector.dart';
 import '../error/exceptions.dart';
@@ -7,6 +8,7 @@ import 'api_consumer.dart';
 import 'app_interceptor.dart';
 import 'status_code.dart';
 
+@lazySingleton
 class DioConsumer extends ApiConsumer {
   final Dio dio;
 
@@ -33,8 +35,7 @@ class DioConsumer extends ApiConsumer {
   }
 
   @override
-  Future<Response> post(String endPoint,
-      {Map<String, dynamic>? query, Object? body}) async {
+  Future<Response> post(String endPoint, {Map<String, dynamic>? query, Object? body}) async {
     try {
       final response = await dio.post(
         endPoint,
@@ -67,8 +68,7 @@ class DioConsumer extends ApiConsumer {
   }
 
   @override
-  Future<Response> delete(String endPoint,
-      {Map<String, dynamic>? query, Map<String, dynamic>? body}) async {
+  Future<Response> delete(String endPoint, {Map<String, dynamic>? query, Map<String, dynamic>? body}) async {
     try {
       final response = await dio.delete(
         endPoint,
@@ -83,8 +83,7 @@ class DioConsumer extends ApiConsumer {
   }
 
   @override
-  Future<Response> patch(String endPoint,
-      {Map<String, dynamic>? query, Map<String, dynamic>? body}) async {
+  Future<Response> patch(String endPoint, {Map<String, dynamic>? query, Map<String, dynamic>? body}) async {
     try {
       final response = await dio.patch(
         endPoint,

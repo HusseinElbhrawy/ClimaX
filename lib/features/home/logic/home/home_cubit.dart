@@ -4,8 +4,10 @@ import 'package:climax/features/home/data/repositories/home_repository.dart';
 import 'package:climax/features/home/logic/home/home_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 
+@lazySingleton
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit(this._homeRepository) : super(const HomeState());
 
@@ -26,26 +28,22 @@ class HomeCubit extends Cubit<HomeState> {
 
       // If still denied after requesting, return error
       if (permission == LocationPermission.denied) {
-        return _handleLocationFetchingErrors(
-            'Location permissions are denied.');
+        return _handleLocationFetchingErrors('Location permissions are denied.');
       }
     }
 
     // If permanently denied, return error
     if (permission == LocationPermission.deniedForever) {
-      return _handleLocationFetchingErrors(
-          'Location permissions are permanently denied.');
+      return _handleLocationFetchingErrors('Location permissions are permanently denied.');
     }
 
     try {
       // Fetch position with high accuracy
       Position position = await Geolocator.getCurrentPosition(
-        locationSettings:
-            const LocationSettings(accuracy: LocationAccuracy.best),
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.best),
       );
 
-      kLogger.green(
-          'Location fetched: [Lat: ${position.latitude}, Lng: ${position.longitude}]');
+      kLogger.green('Location fetched: [Lat: ${position.latitude}, Lng: ${position.longitude}]');
       return position;
     } catch (e) {
       return _handleLocationFetchingErrors('Failed to fetch location: $e');
@@ -83,8 +81,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   ///* Get Current Weather
   Future<void> getCurrentWeatherWithPosition(Position position) async {
-    final result = await _homeRepository.getCurrentWeather(
-        position.latitude, position.longitude);
+    final result = await _homeRepository.getCurrentWeather(position.latitude, position.longitude);
     result.fold(
       (failure) => emit(state.copyWith(
         getCurrentWeatherStatus: RequestStatus.error,
@@ -99,8 +96,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   ///* Get Current Weather
   Future<void> getNextFiveDaysWeatherWithPosition(Position position) async {
-    final result = await _homeRepository.getNextFiveDaysWeather(
-        position.latitude, position.longitude);
+    final result = await _homeRepository.getNextFiveDaysWeather(position.latitude, position.longitude);
     result.fold(
       (failure) => emit(state.copyWith(
         getTheNextFiveDaysWeatherStatus: RequestStatus.error,
@@ -114,8 +110,7 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   ///* Get Current Date
-  String get currentDate =>
-      DateFormat('EEEE, d MMM yyyy').format(DateTime.now());
+  String get currentDate => DateFormat('EEEE, d MMM yyyy').format(DateTime.now());
 
   ///* update current selected day index
   void updateCurrentSelectedDayIndex(int index) {

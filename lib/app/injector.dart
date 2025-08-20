@@ -18,6 +18,16 @@ import '../core/api/dio_consumer.dart';
 
 final serviceLocator = GetIt.instance;
 
+/*************  ✨ Windsurf Command ⭐  *************/
+/// Initializes all of the dependencies using GetIt
+///
+/// This function will initialize all of the dependencies needed by the app
+/// and store them in the GetIt container. This includes all of the BLoCs,
+/// repositories, data sources, utility classes, and external dependencies.
+///
+/// This function is asynchronous to allow for the initialization of external
+/// dependencies like Dio and SharedPreferences.
+/// *****  e7d2e407-d2d4-4e93-bbe8-4d095355e708  ******
 Future<void> initDI() async {
   //! Bloc
   await _setUpBloc();
@@ -99,8 +109,7 @@ Future<void> _setUpCoreUtils() async {
   // );
 
   if (!serviceLocator.isRegistered<ApiConsumer>()) {
-    serviceLocator.registerLazySingleton<ApiConsumer>(
-        () => DioConsumer(dio: serviceLocator()));
+    serviceLocator.registerLazySingleton<ApiConsumer>(() => DioConsumer(dio: serviceLocator()));
   }
 }
 
@@ -146,8 +155,7 @@ Future<void> _setUpExternal() async {
   }
 
   if (!serviceLocator.isRegistered<ApiConsumer>()) {
-    serviceLocator
-        .registerLazySingleton(() => DioConsumer(dio: serviceLocator()));
+    serviceLocator.registerLazySingleton(() => DioConsumer(dio: serviceLocator()));
   }
 
   // serviceLocator.registerLazySingleton(() => InternetConnectionChecker());

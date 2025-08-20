@@ -93,6 +93,28 @@ class MockHomeRemoteDataSource extends _i1.Mock
             ),
           )
           as _i6.Future<_i3.Response<dynamic>>);
+
+  @override
+  _i6.Future<_i3.Response<dynamic>> getNextFiveDaysWeather(
+    double? lat,
+    double? lon,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#getNextFiveDaysWeather, [lat, lon]),
+            returnValue: _i6.Future<_i3.Response<dynamic>>.value(
+              _FakeResponse_1<dynamic>(
+                this,
+                Invocation.method(#getNextFiveDaysWeather, [lat, lon]),
+              ),
+            ),
+            returnValueForMissingStub: _i6.Future<_i3.Response<dynamic>>.value(
+              _FakeResponse_1<dynamic>(
+                this,
+                Invocation.method(#getNextFiveDaysWeather, [lat, lon]),
+              ),
+            ),
+          )
+          as _i6.Future<_i3.Response<dynamic>>);
 }
 
 /// A class which mocks [WeatherModel].
@@ -133,34 +155,13 @@ class MockWeatherModel extends _i1.Mock implements _i4.WeatherModel {
           as _i4.Wind);
 
   @override
-  int get timezone =>
-      (super.noSuchMethod(
-            Invocation.getter(#timezone),
-            returnValue: 0,
-            returnValueForMissingStub: 0,
-          )
-          as int);
-
-  @override
-  String get name =>
-      (super.noSuchMethod(
-            Invocation.getter(#name),
-            returnValue: _i7.dummyValue<String>(this, Invocation.getter(#name)),
-            returnValueForMissingStub: _i7.dummyValue<String>(
-              this,
-              Invocation.getter(#name),
-            ),
-          )
-          as String);
-
-  @override
-  List<Object> get props =>
+  List<Object?> get props =>
       (super.noSuchMethod(
             Invocation.getter(#props),
-            returnValue: <Object>[],
-            returnValueForMissingStub: <Object>[],
+            returnValue: <Object?>[],
+            returnValueForMissingStub: <Object?>[],
           )
-          as List<Object>);
+          as List<Object?>);
 
   @override
   bool get stringify =>
@@ -178,6 +179,7 @@ class MockWeatherModel extends _i1.Mock implements _i4.WeatherModel {
     _i4.Wind? wind,
     int? timezone,
     String? name,
+    String? dtTxt,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#copyWith, [], {
@@ -186,6 +188,7 @@ class MockWeatherModel extends _i1.Mock implements _i4.WeatherModel {
               #wind: wind,
               #timezone: timezone,
               #name: name,
+              #dtTxt: dtTxt,
             }),
             returnValue: _FakeWeatherModel_4(
               this,
@@ -195,6 +198,7 @@ class MockWeatherModel extends _i1.Mock implements _i4.WeatherModel {
                 #wind: wind,
                 #timezone: timezone,
                 #name: name,
+                #dtTxt: dtTxt,
               }),
             ),
             returnValueForMissingStub: _FakeWeatherModel_4(
@@ -205,6 +209,7 @@ class MockWeatherModel extends _i1.Mock implements _i4.WeatherModel {
                 #wind: wind,
                 #timezone: timezone,
                 #name: name,
+                #dtTxt: dtTxt,
               }),
             ),
           )

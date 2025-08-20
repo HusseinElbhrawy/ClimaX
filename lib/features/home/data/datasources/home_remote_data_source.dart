@@ -1,7 +1,9 @@
 import 'package:climax/core/api/api_consumer.dart';
 import 'package:climax/core/api/end_point.dart';
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 
+@lazySingleton
 class HomeRemoteDataSource {
   final ApiConsumer apiConsumer;
 

@@ -6,15 +6,16 @@ import 'package:climax/features/home/data/datasources/home_local_data_source.dar
 import 'package:climax/features/home/data/datasources/home_remote_data_source.dart';
 import 'package:climax/features/home/data/models/weather_model.dart';
 import 'package:dartz/dartz.dart';
+import 'package:injectable/injectable.dart';
 
+@lazySingleton
 class HomeRepository {
   final HomeRemoteDataSource homeRemoteDataSource;
   final HomeLocalDataSource homeLocalDataSource;
 
   HomeRepository(this.homeRemoteDataSource, this.homeLocalDataSource);
 
-  DefaultResponse<WeatherModel> getCurrentWeather(
-      double lat, double lon) async {
+  DefaultResponse<WeatherModel> getCurrentWeather(double lat, double lon) async {
     try {
       final response = await homeRemoteDataSource.getCurrentWeather(lat, lon);
       if (response.statusCode == 200) {
@@ -38,19 +39,16 @@ class HomeRepository {
       if (cachedWeather != null) {
         return Right(cachedWeather);
       }
-      return const Left(
-          ServerFailure(message: "No internet and no cached data."));
+      return const Left(ServerFailure(message: "No internet and no cached data."));
     } catch (e) {
       kLogger.red("Error in Get Current Weather: $e");
       return Left(ServerFailure(message: e.toString()));
     }
   }
 
-  DefaultResponse<List<WeatherModel>> getNextFiveDaysWeather(
-      double lat, double lon) async {
+  DefaultResponse<List<WeatherModel>> getNextFiveDaysWeather(double lat, double lon) async {
     try {
-      final response =
-          await homeRemoteDataSource.getNextFiveDaysWeather(lat, lon);
+      final response = await homeRemoteDataSource.getNextFiveDaysWeather(lat, lon);
       if (response.statusCode == 200) {
         kLogger.green("Get The Next Five Days Weather Success ");
         final List<dynamic> forecasts = response.data["list"];
@@ -60,8 +58,7 @@ class HomeRepository {
 
         for (var forecast in forecasts) {
           WeatherModel weather = WeatherModel.fromMap(forecast);
-          dailyWeather[weather.dtTxt!] ??=
-              weather; // Pick first occurrence per day
+          dailyWeather[weather.dtTxt!] ??= weather; // Pick first occurrence per day
           if (dailyWeather.length == 5) break;
         }
 
@@ -72,8 +69,7 @@ class HomeRepository {
 
         return Right(weatherList);
       }
-      kLogger
-          .red('Error in Get The Next Five Days Weather Data ${response.data}');
+      kLogger.red('Error in Get The Next Five Days Weather Data ${response.data}');
       return Left(ServerFailure(
         message: response.data['message'],
         code: response.data['code'],
@@ -84,8 +80,7 @@ class HomeRepository {
       if (cachedWeather != null) {
         return Right(cachedWeather);
       }
-      return const Left(
-          ServerFailure(message: "No internet and no cached data."));
+      return const Left(ServerFailure(message: "No internet and no cached data."));
     } catch (e) {
       kLogger.red("Error in Get Next Five Days Weather: $e");
       return Left(ServerFailure(message: e.toString()));

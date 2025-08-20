@@ -3,10 +3,12 @@ import 'package:climax/core/typedef/typedef.dart';
 import 'package:climax/features/home/data/models/weather_model.dart';
 import 'package:climax/features/search/data/datasources/search_remote_data_source.dart';
 import 'package:dartz/dartz.dart';
+import 'package:injectable/injectable.dart';
 
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failure.dart';
 
+@lazySingleton
 class SearchRepository {
   final SearchRemoteDataSource _searchRemoteDataSource;
 

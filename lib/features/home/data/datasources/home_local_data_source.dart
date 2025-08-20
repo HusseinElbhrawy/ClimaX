@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:climax/features/home/data/models/weather_model.dart';
+import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+@lazySingleton
 class HomeLocalDataSource {
   static const String currentWeatherKey = "current_weather";
   static const String nextFiveDaysWeatherKey = "next_five_days_weather";
